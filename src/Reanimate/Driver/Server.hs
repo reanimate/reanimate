@@ -101,7 +101,8 @@ daemonReceive parent cb = withSocketsDo $ do
       inp <- BS.unpack <$> recv conn 4096
       case words inp of
         ["frame_count", n]   -> cb $ WebFrameCount (read n)
-        ["frame", nth, path] -> cb $ WebFrame (read nth) path
+        -- The path is the rest of the message, since it may contain spaces.
+        "frame" : nth : _ : _ -> cb $ WebFrame (read nth) (drop (length ("frame " ++ nth ++ " ")) inp)
         ["stop"]             -> killThread parent
         []                   -> return ()
         _                    -> error $ "Bad message: " ++ inp

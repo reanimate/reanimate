@@ -16,10 +16,11 @@ body {
 }
 
 .viewer img {
-  max-width: 100vw;
-  max-height: 100vh;
-  margin-top: auto;
-  margin-bottom: auto;
+  /* The SVGs carry no size of their own; reanimate's canvas is always 16:9. */
+  display: block;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
 }
 
 .bar {
